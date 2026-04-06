@@ -1,0 +1,478 @@
+[dashboard_4dlecheria.html](https://github.com/user-attachments/files/26521746/dashboard_4dlecheria.html)# panel-4dlecheria
+panel publicitario 4dlecheria actualizado[<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard @4dlecheria | Meta Ads Q1 2026</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap');
+  
+  :root {
+    --bg: #060810;
+    --surface: #0d1018;
+    --surface2: #141820;
+    --border: #1e2535;
+    --accent: #818cf8;
+    --accent2: #a5b4fc;
+    --cyan: #22d3ee;
+    --green: #34d399;
+    --red: #f87171;
+    --yellow: #fbbf24;
+    --pink: #f472b6;
+    --text: #e2e8f0;
+    --muted: #475569;
+    --white: #f8fafc;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--text); font-family:'Space Grotesk',sans-serif; font-size:14px; }
+
+  .cover {
+    min-height:100vh; display:flex; flex-direction:column; justify-content:center; align-items:center;
+    background: #060810; position:relative; overflow:hidden; padding:40px; text-align:center;
+  }
+  .cover-bg { position:absolute; inset:0;
+    background: radial-gradient(circle at 50% 40%, rgba(129,140,248,0.12) 0%, transparent 60%),
+    radial-gradient(circle at 80% 70%, rgba(34,211,238,0.08) 0%, transparent 40%);
+  }
+  .cover-dots { position:absolute; inset:0; opacity:0.3;
+    background-image: radial-gradient(circle, rgba(129,140,248,0.3) 1px, transparent 1px);
+    background-size: 30px 30px;
+  }
+  .cover-content { position:relative; z-index:1; }
+  .cover-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(129,140,248,0.1); border:1px solid rgba(129,140,248,0.3); color:var(--accent2); padding:6px 18px; font-size:11px; letter-spacing:3px; text-transform:uppercase; margin-bottom:28px; border-radius:100px; }
+  .cover-title { font-family:'Space Mono',monospace; font-size:clamp(44px,9vw,100px); font-weight:700; line-height:0.95; }
+  .cover-title .num { color:var(--accent); }
+  .cover-title .rest { color:var(--cyan); }
+  .cover-tagline { font-size:16px; color:var(--muted); margin-top:16px; letter-spacing:0.5px; }
+  .cover-tagline span { color:var(--yellow); }
+  .cover-line { width:1px; height:60px; background:linear-gradient(var(--accent),transparent); margin:32px auto; }
+  .cover-stats { display:flex; gap:40px; justify-content:center; flex-wrap:wrap; }
+  .cs { text-align:center; }
+  .cs-val { font-family:'Space Mono',monospace; font-size:38px; font-weight:700; color:var(--accent2); display:block; }
+  .cs-lab { font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--muted); }
+
+  .nav { position:sticky; top:0; z-index:100; background:rgba(6,8,16,0.97); backdrop-filter:blur(10px); border-bottom:1px solid var(--border); padding:0 24px; display:flex; align-items:center; gap:2px; overflow-x:auto; }
+  .nav-logo { font-family:'Space Mono',monospace; font-size:16px; color:var(--accent); margin-right:16px; flex-shrink:0; }
+  .nav-btn { padding:15px 16px; font-family:'Space Grotesk',sans-serif; font-size:11px; font-weight:600; letter-spacing:1.5px; text-transform:uppercase; color:var(--muted); background:none; border:none; cursor:pointer; white-space:nowrap; border-bottom:2px solid transparent; transition:all .2s; }
+  .nav-btn:hover, .nav-btn.active { color:var(--accent); border-bottom-color:var(--accent); }
+
+  .section { padding:56px 24px; max-width:1200px; margin:0 auto; display:none; }
+  .section.active { display:block; }
+  .s-label { font-family:'Space Mono',monospace; font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--accent); margin-bottom:8px; }
+  .s-title { font-family:'Space Grotesk',sans-serif; font-size:clamp(28px,4vw,48px); font-weight:700; line-height:1.1; margin-bottom:28px; }
+  .s-title .hi { color:var(--accent2); }
+
+  .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; }
+  .grid-4 { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; }
+
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:20px; }
+  .kpi-card { text-align:center; padding:24px 16px; }
+  .kpi-val { font-family:'Space Mono',monospace; font-size:38px; font-weight:700; color:var(--white); }
+  .kpi-val.p { color:var(--pink); }
+  .kpi-val.c { color:var(--cyan); }
+  .kpi-val.g { color:var(--green); }
+  .kpi-val.a { color:var(--accent2); }
+  .kpi-label { font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--muted); margin-top:6px; }
+  .kpi-sub { font-size:11px; color:var(--muted); margin-top:4px; }
+
+  .table-wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:12px; }
+  th { background:var(--surface2); color:var(--muted); font-size:10px; letter-spacing:2px; text-transform:uppercase; padding:10px 12px; text-align:left; border-bottom:1px solid var(--border); }
+  td { padding:10px 12px; border-bottom:1px solid rgba(30,37,53,0.6); }
+  tr:hover td { background:var(--surface2); }
+
+  .badge { display:inline-block; padding:3px 10px; border-radius:100px; font-size:10px; font-weight:600; letter-spacing:1px; text-transform:uppercase; }
+  .bg { background:rgba(52,211,153,0.1); color:var(--green); }
+  .br { background:rgba(248,113,113,0.1); color:var(--red); }
+  .by { background:rgba(251,191,36,0.1); color:var(--yellow); }
+  .ba { background:rgba(165,180,252,0.1); color:var(--accent2); }
+  .bc { background:rgba(34,211,238,0.1); color:var(--cyan); }
+  .bp { background:rgba(244,114,182,0.1); color:var(--pink); }
+
+  .chart-wrap { position:relative; height:300px; }
+
+  .insight { display:flex; gap:14px; padding:18px; background:var(--surface2); border-radius:10px; margin-bottom:10px; border-left:2px solid var(--accent); }
+  .insight.g { border-left-color:var(--green); }
+  .insight.r { border-left-color:var(--red); }
+  .insight.c { border-left-color:var(--cyan); }
+  .insight-icon { font-size:22px; flex-shrink:0; }
+  .insight-title { font-weight:700; margin-bottom:4px; font-size:15px; }
+  .insight-body { color:var(--muted); font-size:12px; line-height:1.7; }
+
+  .reco { background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:20px; margin-bottom:12px; display:flex; gap:16px; }
+  .reco-n { font-family:'Space Mono',monospace; font-size:40px; font-weight:700; color:var(--accent); opacity:0.25; line-height:1; flex-shrink:0; }
+  .reco-title { font-weight:700; font-size:16px; margin-bottom:6px; }
+  .reco-body { color:var(--muted); font-size:12px; line-height:1.7; }
+
+  .month-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+  .month-card { background:var(--surface2); border:1px solid var(--border); border-radius:10px; padding:16px; }
+  .month-name { font-family:'Space Mono',monospace; font-size:22px; color:var(--accent); margin-bottom:10px; }
+  .month-row { display:flex; justify-content:space-between; padding:5px 0; border-bottom:1px solid var(--border); font-size:11px; }
+  .month-row:last-child { border:none; }
+  .month-val { font-weight:600; color:var(--white); font-family:'Space Mono',monospace; font-size:11px; }
+
+  .conclusion { background:linear-gradient(135deg,var(--surface),rgba(129,140,248,0.05)); border:1px solid var(--border); border-left:3px solid var(--accent); border-radius:12px; padding:32px; }
+  .conclusion-title { font-size:28px; font-weight:700; margin-bottom:14px; }
+  .conclusion-body { color:var(--muted); font-size:13px; line-height:1.9; }
+
+  .divider { height:1px; background:var(--border); margin:28px 0; }
+  .prog { height:4px; background:var(--border); border-radius:2px; overflow:hidden; margin-top:8px; }
+  .pf { height:100%; border-radius:2px; }
+
+  .special-badge { display:inline-block; background:linear-gradient(90deg,var(--pink),var(--accent)); color:#000; padding:4px 14px; font-size:10px; font-weight:700; letter-spacing:2px; text-transform:uppercase; border-radius:100px; margin-bottom:8px; }
+
+  @media(max-width:640px){ .month-grid{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <div class="cover-bg"></div>
+  <div class="cover-dots"></div>
+  <div class="cover-content">
+    <div class="cover-badge">🍦 Meta Ads · Q1 2026</div>
+    <h1 class="cover-title">
+      <span class="num">4D</span><br>
+      <span class="rest">LECHERÍA</span>
+    </h1>
+    <p class="cover-tagline">Helados · Café · Almuerzos · Cenas · <span>El sabor que conecta</span></p>
+    <div class="cover-line"></div>
+    <div class="cover-stats">
+      <div class="cs"><span class="cs-val">$2,205</span><span class="cs-lab">Inversión Total</span></div>
+      <div class="cs"><span class="cs-val">1,716</span><span class="cs-lab">Conv. WhatsApp</span></div>
+      <div class="cs"><span class="cs-val">4,895</span><span class="cs-lab">Seguidores IG</span></div>
+      <div class="cs"><span class="cs-val">633K</span><span class="cs-lab">Alcance Total</span></div>
+    </div>
+    <p style="margin-top:28px;color:var(--muted);font-size:11px;letter-spacing:3px;text-transform:uppercase;">Enero — Marzo 2026 · Públicos Similares 3%</p>
+  </div>
+</section>
+
+<nav class="nav">
+  <div class="nav-logo">4DL</div>
+  <button class="nav-btn active" onclick="showSection('resumen',this)">Resumen</button>
+  <button class="nav-btn" onclick="showSection('kpis',this)">KPIs</button>
+  <button class="nav-btn" onclick="showSection('campanas',this)">Campañas</button>
+  <button class="nav-btn" onclick="showSection('insights',this)">Insights</button>
+  <button class="nav-btn" onclick="showSection('recomendaciones',this)">Recomendaciones</button>
+  <button class="nav-btn" onclick="showSection('mensual',this)">Mensual</button>
+  <button class="nav-btn" onclick="showSection('conclusion',this)">Conclusión</button>
+</nav>
+
+<!-- RESUMEN -->
+<section class="section active" id="resumen">
+  <div class="s-label">01 · Resumen Ejecutivo</div>
+  <h2 class="s-title">Visión <span class="hi">General</span></h2>
+
+  <div class="grid-4" style="margin-bottom:20px">
+    <div class="card kpi-card"><div class="kpi-val a">$2,205</div><div class="kpi-label">Inversión Q1</div><div class="kpi-sub">USD 2026</div></div>
+    <div class="card kpi-card"><div class="kpi-val p">1,716</div><div class="kpi-label">Conv. WA Total</div><div class="kpi-sub">Multi-campaña</div></div>
+    <div class="card kpi-card"><div class="kpi-val g">$0.78</div><div class="kpi-label">CPA Ventas</div><div class="kpi-sub">Públicos similares 3%</div></div>
+    <div class="card kpi-card"><div class="kpi-val c">4,895</div><div class="kpi-label">Seguidores IG</div><div class="kpi-sub">Mayor de todos</div></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="s-label">Contexto Único</div>
+      <div class="special-badge">🎯 Públicos Similares 3%</div>
+      <p style="color:var(--muted);line-height:1.9;font-size:13px;margin-top:8px;">
+        @4dlecheria es el cliente con la <strong style="color:var(--white)">estrategia más sofisticada</strong>: utiliza Públicos Similares al 3% + Públicos Personalizados para las campañas de Ventas e Interacción, lo que eleva significativamente la calidad de la audiencia versus segmentación amplia.
+      </p>
+      <p style="color:var(--muted);line-height:1.9;font-size:13px;margin-top:10px;">
+        Con <strong style="color:var(--white)">9 campañas activas</strong> que abarcan todos los objetivos (Ventas, Interacción, Tráfico, Reconocimiento), esta cuenta tiene el ecosistema de Meta Ads más completo entre los 4 clientes. El CPA de Ventas ($0.78) es comparable al de Tolsen pese a ser un restaurante.
+      </p>
+      <p style="color:var(--muted);line-height:1.9;font-size:13px;margin-top:10px;">
+        Destaque especial: <strong style="color:var(--yellow)">4,895 nuevos seguidores</strong> — el mayor crecimiento de comunidad de todos los clientes, gracias a las campañas de tráfico VAP orientadas a Oriente y el área.
+      </p>
+    </div>
+    <div class="card">
+      <div class="s-label">Distribución de Inversión</div>
+      <div class="chart-wrap" style="height:240px;margin-top:8px">
+        <canvas id="budgetChart"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-top:16px">
+    <div class="card">
+      <div class="s-label" style="margin-bottom:12px">Fortalezas Clave</div>
+      <div class="insight g"><div class="insight-icon">🍦</div><div><div class="insight-title">Único con Públicos Similares 3%</div><div class="insight-body">La segmentación avanzada en Ventas e Interacción con Lookalikes 3% mejora la calidad de la audiencia vs segmentación amplia. CPA $0.78 lo confirma.</div></div></div>
+      <div class="insight g"><div class="insight-icon">📈</div><div><div class="insight-title">Mayor Crecimiento de Seguidores</div><div class="insight-body">4,895 seguidores en Q1 — el doble de Tolsen y casi el doble de Casadana. Las campañas de Tráfico VAP están construyendo la comunidad más sólida de los 4 clientes.</div></div></div>
+    </div>
+    <div class="card">
+      <div class="s-label" style="margin-bottom:12px">Áreas de Mejora</div>
+      <div class="insight r"><div class="insight-icon">⚠️</div><div><div class="insight-title">Inversión Total Baja</div><div class="insight-body">Con $2,205 Q1, esta cuenta tiene el 2do menor presupuesto. La estrategia avanzada merece mayor inversión. Un 40% más de presupuesto en Ventas y Tráfico generaría retornos desproporcionados.</div></div></div>
+      <div class="insight r"><div class="insight-icon">🎯</div><div><div class="insight-title">Potencial Helados No Capitalizado</div><div class="insight-body">El diferenciador principal (helados) no tiene campaña dedicada visible. Este producto de alto atractivo visual debería tener su propia campaña con creativos específicos y objetivo de Mensajes.</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- KPIs -->
+<section class="section" id="kpis">
+  <div class="s-label">02 · KPIs Clave</div>
+  <h2 class="s-title">Métricas de <span class="hi">Rendimiento</span></h2>
+
+  <div class="grid-4" style="margin-bottom:20px">
+    <div class="card kpi-card"><div class="kpi-val g">$0.78</div><div class="kpi-label">CPA Ventas</div><div class="kpi-sub">788 conv WA</div><div class="prog"><div class="pf" style="width:90%;background:var(--green)"></div></div></div>
+    <div class="card kpi-card"><div class="kpi-val a">46.4%</div><div class="kpi-label">Conv WA Ventas</div><div class="kpi-sub">1,698 clics → 788 WA</div><div class="prog"><div class="pf" style="width:46%;background:var(--accent)"></div></div></div>
+    <div class="card kpi-card"><div class="kpi-val c">40.7%</div><div class="kpi-label">Conv WA Interacción</div><div class="kpi-sub">Lookalike 3%</div><div class="prog"><div class="pf" style="width:41%;background:var(--cyan)"></div></div></div>
+    <div class="card kpi-card"><div class="kpi-val p">3.82%</div><div class="kpi-label">CTR Tráfico Oriente</div><div class="kpi-sub">Best CTR</div><div class="prog"><div class="pf" style="width:70%;background:var(--pink)"></div></div></div>
+  </div>
+
+  <div class="card" style="margin-bottom:20px">
+    <div class="s-label" style="margin-bottom:12px">Tabla de Campañas — Nivel Campaña</div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Campaña</th><th>Objetivo</th><th>Gasto $</th><th>Resultados</th><th>CPA $</th><th>Conv WA</th><th>Conv WA %</th><th>CTR %</th><th>CPM $</th><th>Seguidores</th><th>Rating</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>VENTAS Estrategia6M</strong></td><td>Ventas</td><td>$614</td><td>788</td><td>$0.78</td><td>788</td><td>46.4%</td><td>1.53%</td><td>$2.05</td><td>80</td><td><span class="badge bg">🟢 TOP</span></td></tr>
+          <tr><td><strong>INTERACCIÓN Estrategia6M</strong></td><td>Interacción</td><td>$558</td><td>699</td><td>$0.80</td><td>699</td><td>40.7%</td><td>1.74%</td><td>$2.46</td><td>60</td><td><span class="badge bg">🟢 TOP</span></td></tr>
+          <tr><td><strong>TRÁFICO Oriente Est.3M</strong></td><td>Tráfico</td><td>$351</td><td>8,534</td><td>$0.041</td><td>15</td><td>0.18%</td><td>3.82%</td><td>$1.57</td><td>2,597</td><td><span class="badge bc">🔵 SEGUIDORES</span></td></tr>
+          <tr><td><strong>TRÁFICO Est.3M LCH</strong></td><td>Tráfico</td><td>$384</td><td>7,323</td><td>$0.052</td><td>32</td><td>0.49%</td><td>1.70%</td><td>$0.95</td><td>1,994</td><td><span class="badge bc">🔵 SÓLIDO</span></td></tr>
+          <tr><td><strong>RECON VIDEO Est.3M</strong></td><td>Reconocimiento</td><td>$266</td><td>172,995</td><td>$0.0015</td><td>176</td><td>7.77%</td><td>0.40%</td><td>$0.27</td><td>69</td><td><span class="badge ba">🟣 AWARENESS</span></td></tr>
+          <tr><td><strong>TRÁFICO VAP PCA</strong></td><td>Tráfico</td><td>$11</td><td>205</td><td>$0.055</td><td>1</td><td>0.52%</td><td>1.40%</td><td>$0.83</td><td>45</td><td><span class="badge by">🟡 PEQUEÑO</span></td></tr>
+          <tr><td><strong>INT Intereses Específicos</strong></td><td>Interacción</td><td>$1</td><td>2</td><td>$0.52</td><td>2</td><td>20%</td><td>1.53%</td><td>$0.79</td><td>0</td><td><span class="badge by">🟡 MÍNIMO</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <div class="s-label">CTR por Campaña</div>
+      <div class="chart-wrap" style="margin-top:8px"><canvas id="ctrChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="s-label">Conv WA % por Campaña (Interacción y Ventas)</div>
+      <div class="chart-wrap" style="margin-top:8px"><canvas id="convRateChart"></canvas></div>
+    </div>
+  </div>
+</section>
+
+<!-- CAMPAÑAS -->
+<section class="section" id="campanas">
+  <div class="s-label">03 · Análisis</div>
+  <h2 class="s-title">Top & <span class="hi">Bottom</span></h2>
+
+  <div class="grid-2">
+    <div>
+      <h3 style="font-size:22px;font-weight:700;color:var(--green);margin-bottom:14px">🏆 Top 3 Campañas</h3>
+      <div class="card" style="border-left:2px solid var(--green);margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span class="badge bg">#1 BEST</span><span style="font-family:'Space Mono',monospace;font-size:24px;color:var(--green)">$0.78</span></div>
+        <div style="font-weight:700;font-size:16px;margin-bottom:6px">VENTAS Estrategia 6M (Lookalike 3%)</div>
+        <p style="color:var(--muted);font-size:12px;line-height:1.7">788 conversaciones WhatsApp con 46.4% de tasa de conversión. Los Públicos Similares 3% están funcionando perfectamente para encontrar perfiles de alto valor similares a los clientes actuales. Es la campaña BOFU más eficiente del portafolio. <strong style="color:var(--accent2)">Escalar presupuesto +30%.</strong></p>
+      </div>
+      <div class="card" style="border-left:2px solid var(--cyan);margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span class="badge bc">#2 EXCELENTE</span><span style="font-family:'Space Mono',monospace;font-size:24px;color:var(--cyan)">$0.80</span></div>
+        <div style="font-weight:700;font-size:16px;margin-bottom:6px">INTERACCIÓN Estrategia 6M</div>
+        <p style="color:var(--muted);font-size:12px;line-height:1.7">699 conversaciones WA con CPA de $0.80 y CTR de 1.74%. Los Lookalikes 3% en Interacción generan una audiencia de alta calidad que convierte casi tan bien como la campaña de Ventas. Sirve como MOFU muy eficiente.</p>
+      </div>
+      <div class="card" style="border-left:2px solid var(--pink)">
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span class="badge bp">#3 SEGUIDORES</span><span style="font-family:'Space Mono',monospace;font-size:24px;color:var(--pink)">2,597</span></div>
+        <div style="font-weight:700;font-size:16px;margin-bottom:6px">TRÁFICO Oriente Estrategia 3M</div>
+        <p style="color:var(--muted);font-size:12px;line-height:1.7">CTR de 3.82% (el más alto de todos los clientes) y 2,597 nuevos seguidores. La expansión hacia Oriente venezolano está generando alta resonancia. Audiencia nueva y no saturada que responde muy bien al contenido.</p>
+      </div>
+    </div>
+
+    <div>
+      <h3 style="font-size:22px;font-weight:700;color:var(--red);margin-bottom:14px">⚠ A Optimizar</h3>
+      <div class="card" style="border-left:2px solid var(--red);margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span class="badge br">PAUSAR</span><span style="font-family:'Space Mono',monospace;font-size:22px;color:var(--red)">$0.79 CPM</span></div>
+        <div style="font-weight:700;font-size:16px;margin-bottom:6px">RECONO IMPRESIÓN PCA</div>
+        <p style="color:var(--muted);font-size:12px;line-height:1.7">CTR de 0.09% y solo 1 conversación WA con $10 invertidos. El objetivo de Reconocimiento por Impresiones con segmentación de la campaña de Tráfico PCA no tiene sentido estratégico claro. Detener y reasignar.</p>
+      </div>
+      <div class="card" style="border-left:2px solid var(--yellow);margin-bottom:10px">
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span class="badge by">ESCALAR O PAUSAR</span></div>
+        <div style="font-weight:700;font-size:16px;margin-bottom:6px">INT Intereses Específicos</div>
+        <p style="color:var(--muted);font-size:12px;line-height:1.7">Solo $1.03 invertido — presupuesto demasiado bajo para generar datos estadísticos útiles. Esta campaña necesita al menos $50-100/semana para aprender. Decidir: escalar o desactivar y concentrar en las campañas probadas.</p>
+      </div>
+      <div class="card" style="border-left:2px solid var(--yellow)">
+        <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span class="badge by">MEJORAR CTA</span><span style="font-family:'Space Mono',monospace;font-size:22px;color:var(--yellow)">0.40% CTR</span></div>
+        <div style="font-weight:700;font-size:16px;margin-bottom:6px">RECON VIDEO Estrategia 3M</div>
+        <p style="color:var(--muted);font-size:12px;line-height:1.7">172,995 reproducciones a CPM de $0.27 es excelente para awareness, pero el CTR de 0.40% indica que el video no está motivando acción. Agregar CTA en el video + overlay final con número WA puede mejorar la tasa de conversión a WhatsApp (actualmente 7.77% — ya buena pero mejorable).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSIGHTS -->
+<section class="section" id="insights">
+  <div class="s-label">04 · Insights Estratégicos</div>
+  <h2 class="s-title">Análisis <span class="hi">Profundo</span></h2>
+
+  <div class="grid-2" style="margin-bottom:20px">
+    <div class="card">
+      <div class="s-label" style="margin-bottom:10px">Lookalike 3% vs Amplia — Eficiencia</div>
+      <div class="chart-wrap"><canvas id="lookaChart"></canvas></div>
+    </div>
+    <div class="card">
+      <div class="s-label" style="margin-bottom:10px">Seguidores por Campaña</div>
+      <div class="chart-wrap"><canvas id="followersChart"></canvas></div>
+    </div>
+  </div>
+
+  <div class="insight c"><div class="insight-icon">🎯</div><div><div class="insight-title">Los Públicos Similares 3% son la ventaja competitiva</div><div class="insight-body">Las campañas con Lookalike 3% (Ventas e Interacción) logran tasas de conversión WA de 40-46%, mientras las campañas de tráfico amplio logran menos del 1%. Esto confirma que los Lookalikes están encontrando exactamente el perfil correcto: personas similares a los mejores clientes actuales de 4Dlechería.</div></div></div>
+
+  <div class="insight g"><div class="insight-icon">🌍</div><div><div class="insight-title">Oriente venezolano: audiencia no saturada de alto potencial</div><div class="insight-body">El CTR de 3.82% en la campaña de Tráfico Oriente supera en 2.2x al promedio de las otras campañas de tráfico. Esta región tiene menor presión publicitaria (menos competencia de anunciantes) y mayor receptividad al contenido de restaurantes y heladerías. Estrategia ganadora: continuar y escalar en este mercado.</div></div></div>
+
+  <div class="insight"><div class="insight-icon">🍦</div><div><div class="insight-title">El vertical helados no tiene campaña propia — oportunidad perdida</div><div class="insight-body">Siendo el principal diferenciador de 4Dlechería, los helados no tienen creativos ni campaña dedicada visible en los datos. En Venezuela, el contenido de helados artesanales/especiales tiene alto engagement orgánico. Una campaña específica de helados con Lookalike 3% podría superar en conversión a todas las actuales.</div></div></div>
+
+  <div class="insight g"><div class="insight-icon">📊</div><div><div class="insight-title">Reconocimiento de Video: el mejor CPM del portafolio</div><div class="insight-body">$0.27 CPM para 172,995 reproducciones es excepcionalmente eficiente. Este video está construyendo brand awareness masivo. La estrategia de "VIDEO → INTERACCIÓN → VENTAS" (TOFU → MOFU → BOFU) que tiene 4Dlechería en papel es la más completa de todos los clientes. Solo falta conectar mejor las etapas.</div></div></div>
+</section>
+
+<!-- RECOMENDACIONES -->
+<section class="section" id="recomendaciones">
+  <div class="s-label">05 · Plan de Acción Q2</div>
+  <h2 class="s-title">Recomendaciones <span class="hi">Accionables</span></h2>
+
+  <div class="reco"><div class="reco-n">01</div><div><div class="reco-title">🍦 Crear Campaña Exclusiva de Helados</div><div class="reco-body">Lanzar campaña BOFU de Ventas/Mensajes con Lookalike 3% basada en los seguidores más activos + creativos exclusivos de helados (video de preparación de sabores especiales, carrusel de opciones, story con precio). Proyección: CPA $0.60-0.70 (mejor que la actual por mayor afinidad del producto). Presupuesto sugerido: $150-200/mes.</div></div></div>
+
+  <div class="reco"><div class="reco-n">02</div><div><div class="reco-title">💰 Aumentar Presupuesto en Campañas Probadas</div><div class="reco-body">Reasignar el presupuesto de RECONO IMPRESIÓN ($10) + INT Intereses Específicos ($1) a VENTAS Estrategia6M (+$6) y INTERACCIÓN Estrategia6M (+$5). Estas 2 campañas tienen el mejor CPA del portafolio y necesitan más presupuesto para escalar. Un aumento del 20% en cada una generaría ~300 conversaciones adicionales por mes.</div></div></div>
+
+  <div class="reco"><div class="reco-n">03</div><div><div class="reco-title">📍 Expandir Segmentación Geográfica a Oriente</div><div class="reco-body">El CTR de 3.82% en Oriente es una señal clara: esta región responde extraordinariamente bien. Para Q2, crear adsets separados por ciudad (Barcelona, Maturín, Puerto La Cruz) dentro de la campaña de Ventas y explorar si el CPA mejora aún más con segmentación local + Lookalike 3% orientado a cada ciudad.</div></div></div>
+
+  <div class="reco"><div class="reco-n">04</div><div><div class="reco-title">🎬 Secuencia de Video para Helados</div><div class="reco-body">Crear serie de 3 videos cortos (15s cada uno): Video 1 (TOFU): "¿Ya probaste nuestros helados artesanales?" — Video 2 (MOFU): mostrar los sabores del mes con precios — Video 3 (BOFU): testimonial de cliente + CTA WhatsApp. Usar retargeting secuencial: quien vea Video 1 recibe Video 2, y así sucesivamente.</div></div></div>
+
+  <div class="reco"><div class="reco-n">05</div><div><div class="reco-title">🔗 Conectar Funnel TOFU → MOFU → BOFU</div><div class="reco-body">4Dlechería tiene las 3 etapas del funnel (Video=TOFU, Interacción=MOFU, Ventas=BOFU) pero no están conectadas por retargeting. Configurar: audiencia de "vio 50%+ del video" → recibe anuncio de Interacción → audiencia que interactuó → recibe anuncio de Ventas. Este flujo puede reducir el CPA de Ventas a $0.50-0.60.</div></div></div>
+
+  <div class="reco"><div class="reco-n">06</div><div><div class="reco-title">📅 Calendario de Creativos Mensual</div><div class="reco-body">La repetición de la misma estrategia mensual genera fatiga creativa a partir del mes 3-4. Implementar rotación mensual de creativos: Enero (café/desayunos), Febrero (helados especiales San Valentín), Marzo (menú de almuerzos), Abril (helados de temporada). El algoritmo de Meta favorece creativos frescos con mayor distribución orgánica.</div></div></div>
+</section>
+
+<!-- MENSUAL -->
+<section class="section" id="mensual">
+  <div class="s-label">06 · Comparativa Mensual</div>
+  <h2 class="s-title">Enero / Febrero / <span class="hi">Marzo</span></h2>
+
+  <div style="background:rgba(129,140,248,0.07);border:1px solid rgba(129,140,248,0.2);border-radius:10px;padding:14px;margin-bottom:24px;">
+    <strong style="color:var(--accent2)">⚠ Nota:</strong> <span style="color:var(--muted)">Datos consolidados Q1 2026. Las estimaciones mensuales se derivan de los patrones de activación de anuncios y comparación de adsets activos/inactivos. Los datos de campañas ESTRATEGIA3M y ESTRATEGIA6M indican distintos períodos de activación.</span>
+  </div>
+
+  <div class="month-grid" style="margin-bottom:24px">
+    <div class="month-card">
+      <div class="month-name">ENE</div>
+      <div class="month-row"><span>Inversión Est.</span><span class="month-val">~$680</span></div>
+      <div class="month-row"><span>Conv WA Est.</span><span class="month-val">~520</span></div>
+      <div class="month-row"><span>Seguidores Est.</span><span class="month-val">~1,400</span></div>
+      <div class="month-row"><span>Highlight</span><span class="month-val" style="color:var(--accent)">LANZAMIENTO</span></div>
+    </div>
+    <div class="month-card">
+      <div class="month-name">FEB</div>
+      <div class="month-row"><span>Inversión Est.</span><span class="month-val">~$780</span></div>
+      <div class="month-row"><span>Conv WA Est.</span><span class="month-val">~620</span></div>
+      <div class="month-row"><span>Seguidores Est.</span><span class="month-val">~1,800</span></div>
+      <div class="month-row"><span>Highlight</span><span class="month-val" style="color:var(--pink)">PICO Q1</span></div>
+    </div>
+    <div class="month-card">
+      <div class="month-name">MAR</div>
+      <div class="month-row"><span>Inversión Est.</span><span class="month-val">~$745</span></div>
+      <div class="month-row"><span>Conv WA Est.</span><span class="month-val">~576</span></div>
+      <div class="month-row"><span>Seguidores Est.</span><span class="month-val">~1,695</span></div>
+      <div class="month-row"><span>Highlight</span><span class="month-val" style="color:var(--green)">ESTABLE</span></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="s-label" style="margin-bottom:12px">Tendencia Mensual</div>
+    <div class="chart-wrap"><canvas id="trendChart"></canvas></div>
+  </div>
+</section>
+
+<!-- CONCLUSIÓN -->
+<section class="section" id="conclusion">
+  <div class="s-label">07 · Conclusión</div>
+  <h2 class="s-title">Veredicto <span class="hi">Final</span></h2>
+
+  <div class="conclusion" style="margin-bottom:20px">
+    <div class="conclusion-title">@4dlecheria: La Estrategia Más Avanzada, El Mayor Potencial</div>
+    <div class="conclusion-body">
+      <p>@4dlechería tiene la arquitectura de campañas más sofisticada de los 4 clientes: Públicos Similares 3%, funnel completo TOFU-MOFU-BOFU, segmentación geográfica (Oriente + área principal) y múltiples objetivos simultáneos. Los resultados lo confirman: mejor crecimiento de seguidores (4,895), CPA competitivo de $0.78 y CTR excepcional en Oriente (3.82%).</p>
+      <br>
+      <p>El gran potencial sin explotar está en los <strong>helados como producto estrella</strong>. Una campaña dedicada con creativos especializados en helados + Lookalike 3% + retargeting de video podría ser la campaña de mayor ROI de toda la cuenta.</p>
+      <br>
+      <p>Q2 2026 debe enfocarse en: (1) conectar las etapas del funnel vía retargeting, (2) lanzar campaña exclusiva de helados, y (3) escalar la segmentación de Oriente que está demostrando ser una audiencia excepcional.</p>
+    </div>
+  </div>
+
+  <div class="grid-4">
+    <div class="card kpi-card"><div class="kpi-val g">A</div><div class="kpi-label">Score Ventas</div><div class="kpi-sub">Lookalike elite</div></div>
+    <div class="card kpi-card"><div class="kpi-val a">A-</div><div class="kpi-label">Score Interacción</div><div class="kpi-sub">Alta conversión</div></div>
+    <div class="card kpi-card"><div class="kpi-val c">B+</div><div class="kpi-label">Score Tráfico</div><div class="kpi-sub">Oriente destaca</div></div>
+    <div class="card kpi-card"><div class="kpi-val p">A-</div><div class="kpi-label">Score Global</div><div class="kpi-sub">Q1 2026</div></div>
+  </div>
+</section>
+
+<script>
+function showSection(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+  window.scrollTo(0,document.querySelector('.nav').offsetTop);
+}
+
+const A='#a5b4fc',G='#34d399',C='#22d3ee',P='#f472b6',Y='#fbbf24',R='#f87171';
+const GRID={color:'rgba(255,255,255,0.03)'};const TICK={color:'#475569',font:{family:'Space Grotesk',size:10}};
+Chart.defaults.color='#475569';Chart.defaults.font.family='Space Grotesk';
+
+new Chart(document.getElementById('budgetChart'),{
+  type:'doughnut',
+  data:{labels:['Tráfico Est.3M LCH','Ventas Est.6M','Interacción Est.6M','Tráfico Oriente','Recon Video','Otros'],
+    datasets:[{data:[384,614,558,351,266,32],backgroundColor:[C,G,A,P,Y,R],borderColor:'#0d1018',borderWidth:3}]},
+  options:{plugins:{legend:{position:'right',labels:{color:'#94a3b8',font:{size:10}}}},cutout:'60%'}
+});
+
+new Chart(document.getElementById('ctrChart'),{
+  type:'bar',
+  data:{labels:['Tráfico Oriente','Interacción 6M','Ventas 6M','Tráfico LCH','RECON Video','Tráfico PCA','Recon Imp.'],
+    datasets:[{label:'CTR %',data:[3.82,1.74,1.53,1.70,0.40,1.40,0.09],backgroundColor:[P,A,G,C,Y,C,R],borderRadius:4}]},
+  options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{grid:GRID,ticks:TICK},y:{grid:GRID,ticks:TICK}}}
+});
+
+new Chart(document.getElementById('convRateChart'),{
+  type:'bar',
+  data:{labels:['Ventas 6M (Lk3%)','Interacción 6M (Lk3%)','Recon Video','Tráfico LCH','Tráfico Oriente'],
+    datasets:[{label:'Conv WA %',data:[46.4,40.7,7.77,0.49,0.18],backgroundColor:[G,A,Y,C,P],borderRadius:4}]},
+  options:{plugins:{legend:{display:false}},scales:{x:{grid:GRID,ticks:TICK},y:{grid:GRID,ticks:TICK,max:55}}}
+});
+
+new Chart(document.getElementById('lookaChart'),{
+  type:'radar',
+  data:{labels:['CPA Eficiencia','CTR','Conv WA%','Seguidores','Alcance/USD','Resultados'],
+    datasets:[
+      {label:'Lookalike 3% (Ventas+Int)',data:[90,70,90,20,50,60],borderColor:G,backgroundColor:'rgba(52,211,153,0.1)',pointBackgroundColor:G},
+      {label:'Amplia (Tráfico)',data:[20,80,5,90,95,85],borderColor:C,backgroundColor:'rgba(34,211,238,0.1)',pointBackgroundColor:C}
+    ]},
+  options:{plugins:{legend:{labels:{color:'#94a3b8',font:{size:11}}}},scales:{r:{grid:{color:'rgba(255,255,255,0.05)'},pointLabels:{color:'#475569',font:{size:10}},ticks:{display:false}}}}
+});
+
+new Chart(document.getElementById('followersChart'),{
+  type:'bar',
+  data:{labels:['Tráfico Oriente','Tráfico LCH','Recon Video','Ventas 6M','Interacción 6M'],
+    datasets:[{label:'Seguidores',data:[2597,1994,69,80,60],backgroundColor:[P,C,Y,G,A],borderRadius:4}]},
+  options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{grid:GRID,ticks:TICK},y:{grid:GRID,ticks:TICK}}}
+});
+
+new Chart(document.getElementById('trendChart'),{
+  type:'line',
+  data:{labels:['Enero','Febrero','Marzo'],
+    datasets:[
+      {label:'Inversión Est. $',data:[680,780,745],borderColor:A,backgroundColor:'rgba(165,180,252,0.1)',tension:0.4,fill:true},
+      {label:'Conv WA Est.',data:[520,620,576],borderColor:G,backgroundColor:'rgba(52,211,153,0.05)',tension:0.4,yAxisID:'y2'},
+      {label:'Seguidores Est.',data:[1400,1800,1695],borderColor:P,backgroundColor:'transparent',tension:0.4,yAxisID:'y3',borderDash:[4,4]}
+    ]},
+  options:{plugins:{legend:{labels:{color:'#94a3b8',font:{size:11}}}},scales:{
+    x:{grid:GRID,ticks:TICK},
+    y:{grid:GRID,ticks:TICK,title:{display:true,text:'USD',color:'#475569'}},
+    y2:{position:'right',grid:{display:false},ticks:TICK,title:{display:true,text:'Conv WA',color:'#475569'}},
+    y3:{display:false}
+  }}
+});
+</script>
+</body>
+</html>
+Uploading dashboard_4dlecheria.html…]()
+
